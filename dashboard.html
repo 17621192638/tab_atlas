@@ -30,11 +30,18 @@
             <h1 id="viewTitle">Opened tabs</h1>
           </div>
           <div class="actions">
-            <button id="refreshButton" class="ghost-button" type="button">Refresh</button>
-            <button id="importButton" class="ghost-button subtle" type="button">Import</button>
-            <button id="exportButton" class="ghost-button subtle" type="button">Export</button>
-            <button id="clearFolderButton" class="ghost-button subtle" type="button">Clear folder</button>
-            <input id="importFile" class="hidden" type="file" accept="application/json,.json,.utab">
+            <select id="groupMode" class="select-control" title="排列当前标签">
+              <option value="window">Window</option>
+              <option value="domain">Domain</option>
+              <option value="recent">Recent</option>
+              <option value="title">Title</option>
+            </select>
+            <button id="listViewButton" class="ghost-button active" type="button">List</button>
+    <button id="mapViewButton" class="ghost-button subtle" type="button">Map</button>
+    <button id="refreshButton" class="ghost-button" type="button">Refresh</button>
+    <button id="importButton" class="ghost-button subtle" type="button">Import</button>
+    <button id="exportButton" class="ghost-button subtle" type="button">Export</button>
+    <input id="importFile" class="hidden" type="file" accept="application/json,.json,.utab">
           </div>
         </header>
 
@@ -43,9 +50,20 @@
             <span aria-hidden="true">⌕</span>
             <input id="searchInput" type="search" placeholder="Search open tabs and saved pages" autocomplete="off">
           </div>
+          <button id="commandButton" class="ghost-button command-trigger" type="button">Command K</button>
         </div>
 
-        <div class="content-grid">
+        <div id="insightStrip" class="insight-strip"></div>
+
+        <div id="duplicatePanel" class="duplicate-panel hidden">
+          <div class="panel-head">
+            <h2>Similar Tabs</h2>
+            <button id="closeDuplicatePanel" class="small-text-button" type="button">Close</button>
+          </div>
+          <div id="duplicateList" class="duplicate-list"></div>
+        </div>
+
+        <div id="listView" class="content-grid">
           <section class="panel">
             <div class="panel-head">
               <h2 id="primaryTitle">Current window</h2>
@@ -64,8 +82,24 @@
             <div id="emptySaved" class="empty-state">Drop pages here to save them.</div>
           </section>
         </div>
+
+        <section id="mapView" class="map-view hidden" aria-label="标签地图">
+          <div class="panel-head">
+            <h2>Folder Map</h2>
+            <span id="mapMeta">Drag pages across the atlas</span>
+          </div>
+          <div id="mapGrid" class="map-grid"></div>
+          <div id="mapTooltip" class="map-tooltip hidden"></div>
+        </section>
       </section>
     </main>
+
+    <div id="commandPalette" class="command-palette hidden" role="dialog" aria-modal="true" aria-label="命令面板">
+      <div class="command-box">
+        <input id="commandInput" type="text" placeholder="Search pages, folders, snapshots, commands" autocomplete="off">
+        <div id="commandResults" class="command-results"></div>
+      </div>
+    </div>
 
     <template id="tabTemplate">
       <article class="tab-card" draggable="true">
