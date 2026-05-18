@@ -1,0 +1,622 @@
+styles.css
+  406958fd6ddb369f 317-318,392,396,403-415,431-436,450,457,465-473,540-809 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a0add89a674d6b954e0bd12","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Range":[317,318]},{"Single":392},{"Single":396},{"Range":[403,415]},{"Range":[431,436]},{"Single":450},{"Single":457},{"Range":[465,473]},{"Range":[540,809]}]}]}
+dashboard.html
+  406958fd6ddb369f 40-44,53,56-66,85-92 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a0add89a674d6b954e0bd12","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Range":[40,44]},{"Single":53},{"Range":[56,66]},{"Range":[85,92]}]}]}
+dashboard.js
+  406958fd6ddb369f 50-53,78-83,88-92,98-121,125-126,130-132,138,140-147,189-193,196-197,200,215,233-234,237-241,244,247-254,268-279,306,310-315,317-328,331,333-334,337-338,618-882 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a0add89a674d6b954e0bd12","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Range":[50,53]},{"Range":[78,83]},{"Range":[88,92]},{"Range":[98,121]},{"Range":[125,126]},{"Range":[130,132]},{"Single":138},{"Range":[140,147]},{"Range":[189,193]},{"Range":[196,197]},{"Single":200},{"Single":215},{"Range":[233,234]},{"Range":[237,241]},{"Single":244},{"Range":[247,254]},{"Range":[268,279]},{"Single":306},{"Range":[310,315]},{"Range":[317,328]},{"Single":331},{"Range":[333,334]},{"Range":[337,338]},{"Range":[618,882]}]}]}
+README.md
+  ada827aa67450e81 3,5-8 gitai:{"mixed_line_ranges":[],"operations":[{"operation_id":"6a0ae0fca674d6b954e0bd50","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Single":3},{"Range":[5,8]}]}]}
+  406958fd6ddb369f 11-13,18,23-37,39,41-60,69-71,83-102 gitai:{"mixed_line_ranges":[{"Single":11},{"Single":52},{"Single":55}],"operations":[{"operation_id":"6a0add89a674d6b954e0bd12","tool_type":"agent","tool_id":"Edit","line_ranges":[{"Range":[11,13]},{"Single":18},{"Range":[23,37]},{"Single":39},{"Range":[41,60]},{"Range":[69,71]},{"Range":[83,102]}]}]}
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.3.4",
+  "base_commit_sha": "c3fe5b023ccb70d40b8b56f40db56b22566684ec",
+  "prompts": {
+    "406958fd6ddb369f": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6a0aca9fa674d6b954e0ba94",
+        "model": "Doubao-Seed-2.0-Code__dev"
+      },
+      "human_author": "jiangzeyong <jiangzeyong@bytedance.com>",
+      "messages": [],
+      "total_additions": 240,
+      "total_deletions": 307,
+      "accepted_lines": 212,
+      "overriden_lines": 3
+    },
+    "ada827aa67450e81": {
+      "agent_id": {
+        "tool": "trae",
+        "id": "6a0adef7a674d6b954e0bd3c",
+        "model": "Doubao-Seed-2.0-Code__dev"
+      },
+      "human_author": "jiangzeyong <jiangzeyong@bytedance.com>",
+      "messages": [],
+      "total_additions": 6,
+      "total_deletions": 0,
+      "accepted_lines": 4,
+      "overriden_lines": 0
+    }
+  },
+  "attestation_metadata": {
+    "README.md": [
+      {
+        "hash": "ada827aa67450e81",
+        "line_ranges": [
+          {
+            "Single": 3
+          },
+          {
+            "Range": [
+              5,
+              8
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a0ae0fca674d6b954e0bd50",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Single": 3
+              },
+              {
+                "Range": [
+                  5,
+                  8
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "hash": "406958fd6ddb369f",
+        "line_ranges": [
+          {
+            "Range": [
+              11,
+              13
+            ]
+          },
+          {
+            "Single": 18
+          },
+          {
+            "Range": [
+              23,
+              37
+            ]
+          },
+          {
+            "Single": 39
+          },
+          {
+            "Range": [
+              41,
+              60
+            ]
+          },
+          {
+            "Range": [
+              69,
+              71
+            ]
+          },
+          {
+            "Range": [
+              83,
+              102
+            ]
+          }
+        ],
+        "mixed_line_ranges": [
+          {
+            "Single": 11
+          },
+          {
+            "Single": 52
+          },
+          {
+            "Single": 55
+          }
+        ],
+        "operations": [
+          {
+            "operation_id": "6a0add89a674d6b954e0bd12",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Range": [
+                  11,
+                  13
+                ]
+              },
+              {
+                "Single": 18
+              },
+              {
+                "Range": [
+                  23,
+                  37
+                ]
+              },
+              {
+                "Single": 39
+              },
+              {
+                "Range": [
+                  41,
+                  60
+                ]
+              },
+              {
+                "Range": [
+                  69,
+                  71
+                ]
+              },
+              {
+                "Range": [
+                  83,
+                  102
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "dashboard.html": [
+      {
+        "hash": "406958fd6ddb369f",
+        "line_ranges": [
+          {
+            "Range": [
+              40,
+              44
+            ]
+          },
+          {
+            "Single": 53
+          },
+          {
+            "Range": [
+              56,
+              66
+            ]
+          },
+          {
+            "Range": [
+              85,
+              92
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a0add89a674d6b954e0bd12",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Range": [
+                  40,
+                  44
+                ]
+              },
+              {
+                "Single": 53
+              },
+              {
+                "Range": [
+                  56,
+                  66
+                ]
+              },
+              {
+                "Range": [
+                  85,
+                  92
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "dashboard.js": [
+      {
+        "hash": "406958fd6ddb369f",
+        "line_ranges": [
+          {
+            "Range": [
+              50,
+              53
+            ]
+          },
+          {
+            "Range": [
+              78,
+              83
+            ]
+          },
+          {
+            "Range": [
+              88,
+              92
+            ]
+          },
+          {
+            "Range": [
+              98,
+              121
+            ]
+          },
+          {
+            "Range": [
+              125,
+              126
+            ]
+          },
+          {
+            "Range": [
+              130,
+              132
+            ]
+          },
+          {
+            "Single": 138
+          },
+          {
+            "Range": [
+              140,
+              147
+            ]
+          },
+          {
+            "Range": [
+              189,
+              193
+            ]
+          },
+          {
+            "Range": [
+              196,
+              197
+            ]
+          },
+          {
+            "Single": 200
+          },
+          {
+            "Single": 215
+          },
+          {
+            "Range": [
+              233,
+              234
+            ]
+          },
+          {
+            "Range": [
+              237,
+              241
+            ]
+          },
+          {
+            "Single": 244
+          },
+          {
+            "Range": [
+              247,
+              254
+            ]
+          },
+          {
+            "Range": [
+              268,
+              279
+            ]
+          },
+          {
+            "Single": 306
+          },
+          {
+            "Range": [
+              310,
+              315
+            ]
+          },
+          {
+            "Range": [
+              317,
+              328
+            ]
+          },
+          {
+            "Single": 331
+          },
+          {
+            "Range": [
+              333,
+              334
+            ]
+          },
+          {
+            "Range": [
+              337,
+              338
+            ]
+          },
+          {
+            "Range": [
+              618,
+              882
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a0add89a674d6b954e0bd12",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Range": [
+                  50,
+                  53
+                ]
+              },
+              {
+                "Range": [
+                  78,
+                  83
+                ]
+              },
+              {
+                "Range": [
+                  88,
+                  92
+                ]
+              },
+              {
+                "Range": [
+                  98,
+                  121
+                ]
+              },
+              {
+                "Range": [
+                  125,
+                  126
+                ]
+              },
+              {
+                "Range": [
+                  130,
+                  132
+                ]
+              },
+              {
+                "Single": 138
+              },
+              {
+                "Range": [
+                  140,
+                  147
+                ]
+              },
+              {
+                "Range": [
+                  189,
+                  193
+                ]
+              },
+              {
+                "Range": [
+                  196,
+                  197
+                ]
+              },
+              {
+                "Single": 200
+              },
+              {
+                "Single": 215
+              },
+              {
+                "Range": [
+                  233,
+                  234
+                ]
+              },
+              {
+                "Range": [
+                  237,
+                  241
+                ]
+              },
+              {
+                "Single": 244
+              },
+              {
+                "Range": [
+                  247,
+                  254
+                ]
+              },
+              {
+                "Range": [
+                  268,
+                  279
+                ]
+              },
+              {
+                "Single": 306
+              },
+              {
+                "Range": [
+                  310,
+                  315
+                ]
+              },
+              {
+                "Range": [
+                  317,
+                  328
+                ]
+              },
+              {
+                "Single": 331
+              },
+              {
+                "Range": [
+                  333,
+                  334
+                ]
+              },
+              {
+                "Range": [
+                  337,
+                  338
+                ]
+              },
+              {
+                "Range": [
+                  618,
+                  882
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "styles.css": [
+      {
+        "hash": "406958fd6ddb369f",
+        "line_ranges": [
+          {
+            "Range": [
+              317,
+              318
+            ]
+          },
+          {
+            "Single": 392
+          },
+          {
+            "Single": 396
+          },
+          {
+            "Range": [
+              403,
+              415
+            ]
+          },
+          {
+            "Range": [
+              431,
+              436
+            ]
+          },
+          {
+            "Single": 450
+          },
+          {
+            "Single": 457
+          },
+          {
+            "Range": [
+              465,
+              473
+            ]
+          },
+          {
+            "Range": [
+              540,
+              809
+            ]
+          }
+        ],
+        "mixed_line_ranges": [],
+        "operations": [
+          {
+            "operation_id": "6a0add89a674d6b954e0bd12",
+            "tool_type": "agent",
+            "tool_id": "Edit",
+            "line_ranges": [
+              {
+                "Range": [
+                  317,
+                  318
+                ]
+              },
+              {
+                "Single": 392
+              },
+              {
+                "Single": 396
+              },
+              {
+                "Range": [
+                  403,
+                  415
+                ]
+              },
+              {
+                "Range": [
+                  431,
+                  436
+                ]
+              },
+              {
+                "Single": 450
+              },
+              {
+                "Single": 457
+              },
+              {
+                "Range": [
+                  465,
+                  473
+                ]
+              },
+              {
+                "Range": [
+                  540,
+                  809
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "remote_transcripts": {
+    "406958fd6ddb369f": {
+      "tool": "trae",
+      "conversation_id": "6a0aca9fa674d6b954e0ba94",
+      "session_id": "6a0aca9fa674d6b954e0ba94",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    },
+    "ada827aa67450e81": {
+      "tool": "trae",
+      "conversation_id": "6a0adef7a674d6b954e0bd3c",
+      "session_id": "6a0adef7a674d6b954e0bd3c",
+      "status": "remote_only",
+      "message": "Remote transcript resolution is not implemented yet for TRAE prompts."
+    }
+  }
+}
