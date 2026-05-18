@@ -305,7 +305,9 @@ function createTabCard(tab, options) {
   node.dataset.url = tab.url;
   node.dataset.domain = hostName(tab.url);
   node.querySelector("img").src = tab.icon || faviconUrl(tab.url);
-  node.querySelector("strong").textContent = tab.title || hostName(tab.url);
+  
+  const titleEl = node.querySelector("strong");
+  titleEl.textContent = tab.title || hostName(tab.url);
   node.querySelector("span").textContent = cleanUrl(tab.url);
   
   // 移除预览框元素
@@ -346,6 +348,30 @@ function createTabCard(tab, options) {
     remove.title = state.extensionMode ? "关闭标签" : "预览中不可关闭";
     remove.addEventListener("click", () => closeOpenTab(tab));
   }
+
+  // 重命名功能
+  const renameButton = node.querySelector(".rename-tab");
+  if (options.saved) {
+    renameButton.addEventListener("click", () => startRename(titleEl, tab));
+    
+    titleEl.addEventListener("keydown", async (event) => {
+      if (event.key === "Enter") {
+        event.preventDefault();
+        await finishRename(titleEl, tab);
+      } else if (event.key === "Escape") {
+        cancelRename(titleEl, tab);
+      }
+    });
+    
+    titleEl.addEventListener("blur", async () => {
+      if (titleEl.isContentEditable) {
+        await finishRename(titleEl, tab);
+      }
+    });
+  } else {
+    renameButton.remove(); // 对于打开的标签，移除重命名按钮
+  }
+
   return node;
 }
 
@@ -443,6 +469,40 @@ async function removeSavedTab(url) {
     .filter((tab) => tab.url !== url);
   await persist();
   render();
+}
+
+function startRename(titleEl, tab) {
+  titleEl.contentEditable = "true";
+  titleEl.dataset.originalTitle = titleEl.textContent;
+  titleEl.focus();
+  
+  // 选中整个文本
+  const range = document.createRange();
+  range.selectNodeContents(titleEl);
+  const selection = window.getSelection();
+  selection.removeAllRanges();
+  selection.addRange(range);
+}
+
+async function finishRename(titleEl, tab) {
+  const newTitle = titleEl.textContent.trim();
+  if (newTitle && newTitle !== titleEl.dataset.originalTitle) {
+    const folderTabs = state.saved[state.selectedFolder];
+    const targetTab = folderTabs?.find(t => t.id === tab.id || t.url === tab.url);
+    if (targetTab) {
+      targetTab.title = newTitle;
+      await persist();
+    }
+  }
+  titleEl.contentEditable = "false";
+  delete titleEl.dataset.originalTitle;
+  render();
+}
+
+function cancelRename(titleEl, tab) {
+  titleEl.textContent = titleEl.dataset.originalTitle || tab.title || hostName(tab.url);
+  titleEl.contentEditable = "false";
+  delete titleEl.dataset.originalTitle;
 }
 
 async function closeOpenTab(tab) {

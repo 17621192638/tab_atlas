@@ -478,6 +478,23 @@ h2 {
   background: #fff1f0;
 }
 
+.small-icon.rename-tab:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.small-icon.rename-tab {
+  margin-left: 0;
+}
+
+.tab-copy strong[contenteditable="true"] {
+  outline: 1px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 2px;
+  padding: 0 2px;
+  margin: 0 -2px;
+}
+
 .empty-state {
   flex: 1 1 auto;
   display: grid;
