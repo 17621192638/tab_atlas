@@ -161,7 +161,8 @@ button {
 }
 
 .folder-row:hover .folder-delete,
-.folder-row.active .folder-delete {
+.folder-row.active .folder-delete,
+.folder-row:focus-within .folder-delete {
   opacity: 1;
 }
 
