@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "Tab Atlas",
+  "description": "A calm tab manager for grouping open Chrome pages into saved folders.",
+  "version": "0.1.0",
+  "permissions": ["tabs", "storage", "favicon", "windows"],
+  "host_permissions": ["<all_urls>"],
+  "action": {
+    "default_title": "Open Tab Atlas"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+1",
+        "mac": "Command+1"
+      },
+      "description": "Open Tab Atlas"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  }
+}

@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Tab Atlas</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="sidebar" aria-label="收藏目录">
+        <div class="side-head">
+          <button class="menu-chip active" type="button" data-folder="opened">
+            <span>Opened tabs</span>
+            <span id="openCount" class="count">0</span>
+          </button>
+          <button id="moreButton" class="icon-button" type="button" title="更多">...</button>
+        </div>
+        <nav id="folderList" class="folder-list"></nav>
+        <form id="folderForm" class="folder-form">
+          <input id="folderName" type="text" placeholder="New folder" autocomplete="off">
+          <button type="submit" title="新增目录">+</button>
+        </form>
+      </aside>
+
+      <section class="workspace" aria-label="标签管理">
+        <header class="topbar">
+          <div>
+            <p id="modeLabel" class="eyebrow">Chrome tabs</p>
+            <h1 id="viewTitle">Opened tabs</h1>
+          </div>
+          <div class="actions">
+            <button id="refreshButton" class="ghost-button" type="button">Refresh</button>
+            <button id="importButton" class="ghost-button subtle" type="button">Import</button>
+            <button id="exportButton" class="ghost-button subtle" type="button">Export</button>
+            <button id="clearFolderButton" class="ghost-button subtle" type="button">Clear folder</button>
+            <input id="importFile" class="hidden" type="file" accept="application/json,.json,.utab">
+          </div>
+        </header>
+
+        <div class="search-row" role="search">
+          <div class="search-field">
+            <span aria-hidden="true">⌕</span>
+            <input id="searchInput" type="search" placeholder="Search open tabs and saved pages" autocomplete="off">
+          </div>
+        </div>
+
+        <div class="content-grid">
+          <section class="panel">
+            <div class="panel-head">
+              <h2 id="primaryTitle">Current window</h2>
+              <span id="primaryMeta">Drag tabs into a folder</span>
+            </div>
+            <div id="tabList" class="tab-list"></div>
+            <div id="emptyOpen" class="empty-state hidden">No open tabs found.</div>
+          </section>
+
+          <section class="panel saved-panel">
+            <div class="panel-head">
+              <h2 id="savedTitle">Daily Work</h2>
+              <span id="savedMeta">0 saved</span>
+            </div>
+            <div id="savedList" class="tab-list"></div>
+            <div id="emptySaved" class="empty-state">Drop pages here to save them.</div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <template id="tabTemplate">
+      <article class="tab-card" draggable="true">
+        <img class="favicon" alt="">
+        <div class="tab-copy">
+          <strong></strong>
+          <span></span>
+        </div>
+        <button class="small-icon remove-tab" type="button" title="移除">×</button>
+      </article>
+    </template>
+
+    <script src="dashboard.js"></script>
+  </body>
+</html>
