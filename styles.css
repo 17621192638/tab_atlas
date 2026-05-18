@@ -70,8 +70,7 @@ button {
   align-items: center;
 }
 
-.menu-chip,
-.folder-button {
+.menu-chip {
   width: 100%;
   min-height: 30px;
   border: 0;
@@ -89,7 +88,7 @@ button {
 }
 
 .menu-chip.active,
-.folder-button.active {
+.folder-row.active {
   background: rgba(255, 255, 255, 0.8);
 }
 
@@ -121,16 +120,57 @@ button {
   overflow: auto;
 }
 
+.folder-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 28px;
+  align-items: center;
+  min-height: 30px;
+  border-radius: 6px;
+}
+
 .folder-button {
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 100%;
+  min-width: 0;
+  min-height: 30px;
+  border: 0;
+  border-radius: 6px;
   padding: 0 8px;
+  background: transparent;
+  color: var(--text);
   font-size: 12px;
   text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.folder-button.drag-over {
+.folder-delete {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--quiet);
+  font-size: 16px;
+  opacity: 0;
+}
+
+.folder-row:hover .folder-delete,
+.folder-row.active .folder-delete {
+  opacity: 1;
+}
+
+.folder-delete:hover {
+  color: var(--danger);
+  background: #fff1f0;
+}
+
+.folder-row.drag-over {
   color: var(--accent);
   background: var(--accent-soft);
   outline: 1px solid rgba(47, 128, 237, 0.24);

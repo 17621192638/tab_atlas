@@ -23,4 +23,4 @@
 
 ## 配置迁移
 
-页面右上角的 `Export` 会导出当前 Tab Atlas 的目录和收藏配置，`Import` 可以在另一台电脑导入。扩展模式下也会优先使用 `chrome.storage.sync` 保存配置，Chrome 登录并开启同步时会随账号同步；如果同步空间不够，会保留在本机并提示用 JSON 文件迁移。
+页面右上角的 `Export` 会导出当前 Tab Atlas 的目录和收藏配置，`Import` 可以在另一台电脑导入。导入支持 Tab Atlas 的 `.json`，也支持 uTabManager 的 `.utab` 文件。扩展模式下也会优先使用 `chrome.storage.sync` 保存配置，Chrome 登录并开启同步时会随账号同步；如果同步空间不够，会保留在本机并提示用 JSON 文件迁移。

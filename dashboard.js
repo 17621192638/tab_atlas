@@ -105,6 +105,7 @@ async function refreshTabs() {
         windowId: tab.windowId,
         title: tab.title || hostName(tab.url),
         url: tab.url,
+        icon: tab.favIconUrl,
         active: tab.active
       }));
   } else {
@@ -128,6 +129,10 @@ function render() {
 function renderFolders() {
   els.folderList.replaceChildren();
   state.folders.forEach((folder) => {
+    const row = document.createElement("div");
+    row.className = "folder-row";
+    row.classList.toggle("active", folder === state.selectedFolder);
+
     const button = document.createElement("button");
     button.type = "button";
     button.className = "folder-button";
@@ -138,18 +143,30 @@ function renderFolders() {
       state.selectedFolder = folder;
       render();
     });
-    button.addEventListener("dragover", (event) => {
-      event.preventDefault();
-      button.classList.add("drag-over");
+
+    const deleteButton = document.createElement("button");
+    deleteButton.type = "button";
+    deleteButton.className = "folder-delete";
+    deleteButton.title = "删除目录";
+    deleteButton.textContent = "×";
+    deleteButton.addEventListener("click", (event) => {
+      event.stopPropagation();
+      deleteFolder(folder);
     });
-    button.addEventListener("dragleave", () => button.classList.remove("drag-over"));
-    button.addEventListener("drop", (event) => {
+
+    row.addEventListener("dragover", (event) => {
       event.preventDefault();
-      button.classList.remove("drag-over");
+      row.classList.add("drag-over");
+    });
+    row.addEventListener("dragleave", () => row.classList.remove("drag-over"));
+    row.addEventListener("drop", (event) => {
+      event.preventDefault();
+      row.classList.remove("drag-over");
       state.selectedFolder = folder;
       saveDraggedTab(folder);
     });
-    els.folderList.append(button);
+    row.append(button, deleteButton);
+    els.folderList.append(row);
   });
 }
 
@@ -188,7 +205,7 @@ function createTabCard(tab, options) {
   const node = els.tabTemplate.content.firstElementChild.cloneNode(true);
   node.dataset.tabId = String(tab.id);
   node.dataset.url = tab.url;
-  node.querySelector("img").src = faviconUrl(tab.url);
+  node.querySelector("img").src = tab.icon || faviconUrl(tab.url);
   node.querySelector("strong").textContent = tab.title || hostName(tab.url);
   node.querySelector("span").textContent = cleanUrl(tab.url);
 
@@ -236,6 +253,7 @@ async function saveDraggedTab(folder) {
     state.saved[folder].push({
       title: state.draggedTab.title,
       url: state.draggedTab.url,
+      icon: state.draggedTab.icon,
       id: `${Date.now()}-${Math.random().toString(16).slice(2)}`
     });
     await persist();
@@ -245,6 +263,28 @@ async function saveDraggedTab(folder) {
 
 async function clearSelectedFolder() {
   state.saved[state.selectedFolder] = [];
+  await persist();
+  render();
+}
+
+async function deleteFolder(folder) {
+  if (state.folders.length <= 1) {
+    window.alert("Keep at least one folder.");
+    return;
+  }
+
+  const count = (state.saved[folder] || []).length;
+  const message = count
+    ? `Delete "${folder}" and its ${count} saved pages?`
+    : `Delete "${folder}"?`;
+  if (!window.confirm(message)) return;
+
+  const index = state.folders.indexOf(folder);
+  state.folders = state.folders.filter((item) => item !== folder);
+  delete state.saved[folder];
+  if (state.selectedFolder === folder) {
+    state.selectedFolder = state.folders[Math.max(0, index - 1)] || state.folders[0];
+  }
   await persist();
   render();
 }
@@ -273,25 +313,10 @@ async function importConfig(event) {
 
   try {
     const data = JSON.parse(await file.text());
-    const folders = Array.isArray(data.folders) ? data.folders.filter(isUsableName) : [];
-    const saved = data.saved && typeof data.saved === "object" ? data.saved : {};
-    if (!folders.length) throw new Error("Missing folders");
-
-    const nextSaved = {};
-    folders.forEach((folder) => {
-      const items = Array.isArray(saved[folder]) ? saved[folder] : [];
-      nextSaved[folder] = items
-        .filter((item) => item && typeof item.url === "string")
-        .map((item) => ({
-          id: item.id || `${Date.now()}-${Math.random().toString(16).slice(2)}`,
-          title: typeof item.title === "string" ? item.title : hostName(item.url),
-          url: item.url
-        }));
-    });
-
-    state.folders = folders;
-    state.saved = nextSaved;
-    state.selectedFolder = folders[0];
+    const imported = normalizeImportedConfig(data);
+    state.folders = imported.folders;
+    state.saved = imported.saved;
+    state.selectedFolder = imported.folders[0];
     await persist();
     render();
   } catch {
@@ -383,6 +408,88 @@ function hostName(url) {
 
 function isUsableName(value) {
   return typeof value === "string" && value.trim().length > 0;
+}
+
+function normalizeImportedConfig(data) {
+  if (isUTabExport(data)) return normalizeUTabConfig(data);
+  return normalizeTabAtlasConfig(data);
+}
+
+function normalizeTabAtlasConfig(data) {
+  const folders = Array.isArray(data.folders) ? uniqueNames(data.folders.filter(isUsableName)) : [];
+  const saved = data.saved && typeof data.saved === "object" ? data.saved : {};
+  if (!folders.length) throw new Error("Missing folders");
+
+  const nextSaved = {};
+  folders.forEach((folder) => {
+    nextSaved[folder] = normalizeSavedItems(saved[folder]);
+  });
+  return { folders, saved: nextSaved };
+}
+
+function normalizeUTabConfig(data) {
+  const groups = [...data.groups]
+    .filter((group) => group && isUsableName(group.name))
+    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+  const folders = [];
+  const saved = {};
+
+  groups.forEach((group) => {
+    const folder = uniqueName(group.name.trim(), folders);
+    folders.push(folder);
+    saved[folder] = normalizeSavedItems(data.tabs?.[group.name] || data.tabs?.[group.id]);
+  });
+
+  const favorites = normalizeSavedItems(data.favorites);
+  if (favorites.length) {
+    const folder = uniqueName("Favorites", folders);
+    folders.push(folder);
+    saved[folder] = favorites;
+  }
+
+  if (!folders.length) throw new Error("Missing uTab groups");
+  return { folders, saved };
+}
+
+function normalizeSavedItems(items) {
+  if (!Array.isArray(items)) return [];
+  return items
+    .filter((item) => item && typeof item.url === "string")
+    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+    .map((item) => ({
+      id: item.id || `${Date.now()}-${Math.random().toString(16).slice(2)}`,
+      title: typeof item.title === "string"
+        ? item.title
+        : typeof item.name === "string"
+          ? item.name
+          : hostName(item.url),
+      url: item.url,
+      icon: normalizeIcon(item.icon)
+    }));
+}
+
+function normalizeIcon(icon) {
+  if (typeof icon !== "string") return undefined;
+  if (!icon || icon.startsWith("data:") || icon.length > 500) return undefined;
+  return icon;
+}
+
+function isUTabExport(data) {
+  return Array.isArray(data?.groups) && data.tabs && typeof data.tabs === "object";
+}
+
+function uniqueNames(names) {
+  return names.reduce((result, name) => {
+    result.push(uniqueName(name.trim(), result));
+    return result;
+  }, []);
+}
+
+function uniqueName(name, existing) {
+  if (!existing.includes(name)) return name;
+  let index = 2;
+  while (existing.includes(`${name} ${index}`)) index += 1;
+  return `${name} ${index}`;
 }
 
 function filterItems(items) {
